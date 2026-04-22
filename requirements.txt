@@ -1,0 +1,16 @@
+CCopie EXATAMENTE isto:
+
+════════════════════════════════════════════════
+gradio==4.26.0
+torch==2.1.0
+torchvision==0.16.0
+torchaudio==0.16.0
+transformers==4.35.0
+diffusers==0.24.0
+accelerate==0.25.0
+omegaconf==2.3.0
+einops==0.7.0
+pillow==10.1.0
+requests==2.31.0
+gradio_client==0.9.1
+════════════════════════════════════════════════

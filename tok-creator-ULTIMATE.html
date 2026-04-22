@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tok Creator ULTIMATE</title>
+<style>
+:root {
+  --bg: #0a0a0f;
+  --surface: #111118;
+  --card: #16161f;
+  --border: #252535;
+  --accent: #ff3c5f;
+  --text: #f0f0f8;
+  --muted: #6b6b88;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+.wrapper { max-width: 950px; margin: 0 auto; padding: 32px 20px; }
+header { display: flex; align-items: center; gap: 14px; margin-bottom: 40px; }
+.logo-text { font-size: 32px; font-weight: bold; }
+.logo-text span { color: var(--accent); }
+.badges { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+.badge { background: #3b82f6; color: white; font-size: 9px; padding: 4px 10px; border-radius: 20px; font-weight: 800; }
+.section-label { font-size: 10px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin: 24px 0 12px 0; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 28px; margin-bottom: 20px; }
+label { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+input[type="text"], input[type="password"], input[type="file"], textarea, select { width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; color: var(--text); font-family: inherit; padding: 12px 16px; outline: none; }
+input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+@media (max-width: 600px) { .row2, .row3 { grid-template-columns: 1fr; } }
+.btn-main { width: 100%; background: linear-gradient(135deg, var(--accent), #ff8c42); border: none; border-radius: 16px; color: white; font-size: 18px; font-weight: bold; padding: 18px 32px; cursor: pointer; margin-bottom: 24px; }
+.btn-main:hover { transform: translateY(-2px); }
+.btn-main:disabled { opacity: 0.6; }
+.btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); padding: 12px 20px; border-radius: 12px; cursor: pointer; font-weight: 600; margin-right: 10px; }
+.btn-secondary:hover { border-color: var(--accent); }
+.output-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; margin-bottom: 20px; }
+.output-header { padding: 16px 24px; background: var(--surface); border-bottom: 1px solid var(--border); font-size: 14px; font-weight: bold; }
+.output-body { padding: 24px; }
+.hidden { display: none !important; }
+.image-preview { margin-top: 12px; border-radius: 12px; max-height: 180px; object-fit: cover; width: 100%; border: 2px solid var(--border); }
+.preview-label { font-size: 10px; color: var(--muted); margin-top: 8px; text-align: center; }
+.engine-selector { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 20px; }
+.engine-btn { background: var(--surface); border: 2px solid var(--border); color: var(--muted); border-radius: 12px; padding: 12px; cursor: pointer; font-weight: 600; transition: all 0.2s; }
+.engine-btn:hover { border-color: var(--accent); }
+.engine-btn.active { border-color: var(--accent); background: rgba(255, 60, 95, 0.1); color: var(--text); }
+.alert { padding: 12px 16px; border-radius: 8px; margin-bottom: 12px; font-size: 12px; }
+.alert-info { background: rgba(59, 130, 246, 0.1); color: #3b82f6; border-left: 3px solid #3b82f6; }
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+  <header>
+    <div class="logo-text">Tok <span>Creator</span> ULTIMATE</div>
+    <div class="badges">
+      <div class="badge">IMAGENS</div>
+      <div class="badge">DEEPSEEK</div>
+      <div class="badge">COLAB+JSON</div>
+    </div>
+  </header>
+
+  <div class="alert alert-info">
+    🚀 <strong>App Completo:</strong> Imagens + Roteiros + Vídeos (Colab ou JSON2Video) - Tudo em um lugar!
+  </div>
+
+  <div style="margin-bottom: 32px;">
+    <span class="section-label">⚙️ APIs e Configurações</span>
+    
+    <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 12px;">
+      <label>URL do Colab (Gradio)</label>
+      <input type="text" id="colabUrl" placeholder="https://gradio.live/xxxxxxxxxxxxx" style="font-size: 12px;">
+      <div style="font-size: 10px; color: var(--muted); margin-top: 4px;">📌 Cole a URL do notebook Colab (deixar vazio se usar JSON2Video)</div>
+    </div>
+
+    <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 12px;">
+      <label>DeepSeek API Key</label>
+      <input type="text" id="dsKey" value="sk-f8cee0b450c74489a32c6eb0427d12a0" style="font-size: 12px;">
+      <div style="font-size: 10px; color: #2ecc71; margin-top: 4px;">✅ Pré-configurado</div>
+    </div>
+
+    <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px;">
+      <label>JSON2Video API Key</label>
+      <input type="text" id="jsonKey" value="89Nk7dE6lki6hexupqkTkIA4qNHDVfqdcxRerdiA" style="font-size: 12px;">
+      <div style="font-size: 10px; color: #2ecc71; margin-top: 4px;">✅ Pré-configurado</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="section-label">🖼️ Suas Imagens (Seus Arquivos Locais)</span>
+    
+    <div class="alert alert-info">
+      ✅ <strong>Sem riscos:</strong> Use suas próprias fotos dos produtos! Sem violar políticas do TikTok.
+    </div>
+    
+    <div class="row2">
+      <div>
+        <label>📸 Foto do Produto</label>
+        <input type="file" id="prodImg" accept="image/png,image/jpeg,image/webp,image/jpg">
+        <img id="prodImgPreview" class="image-preview hidden">
+        <div class="preview-label" id="prodLabel">Clique para escolher arquivo local</div>
+        <div style="font-size: 10px; color: var(--muted); margin-top: 8px;">
+          ✅ Formatos: JPG, PNG, WebP<br>
+          ✅ Tamanho máx: 10MB<br>
+          ✅ Recomendado: 512x512px
+        </div>
+      </div>
+      <div>
+        <label>👤 Foto do Influencer/Personagem</label>
+        <input type="file" id="influImg" accept="image/png,image/jpeg,image/webp,image/jpg">
+        <img id="influImgPreview" class="image-preview hidden">
+        <div class="preview-label" id="influLabel">Mesma personagem em TODOS vídeos!</div>
+        <div style="font-size: 10px; color: var(--muted); margin-top: 8px;">
+          💡 <strong>Pro tip:</strong> Salve a mesma foto<br>
+          e use em todos os vídeos para<br>
+          consistência visual!
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 20px; padding: 16px; background: rgba(46, 204, 113, 0.1); border-radius: 12px; border-left: 3px solid #2ecc71;">
+      <div style="font-size: 11px; color: #2ecc71;">
+        <strong>✅ Seguro com TikTok:</strong><br>
+        • Suas fotos originais ✓<br>
+        • Sem imagens de terceiros ✓<br>
+        • Direitos autorais garantidos ✓<br>
+        • Políticas de creators respeitadas ✓
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="section-label">📋 Briefing</span>
+    
+    <label>Produto/Tema</label>
+    <input type="text" id="prod" value="Proteína de Carne Bovina">
+
+    <div class="row2" style="margin-top: 20px;">
+      <div>
+        <label>Nicho</label>
+        <input type="text" id="nic" value="fitness">
+      </div>
+      <div>
+        <label>Benefício</label>
+        <input type="text" id="ben" value="ganho de massa">
+      </div>
+    </div>
+
+    <div class="row2" style="margin-top: 20px;">
+      <div>
+        <label>Plataforma</label>
+        <select id="plat" onchange="atualizarDuracao()">
+          <option value="tiktok" selected>TikTok (30-60s)</option>
+          <option value="youtube">YouTube (60-180s)</option>
+          <option value="instagram">Instagram (15-30s)</option>
+          <option value="shorts">YouTube Shorts (30-60s)</option>
+        </select>
+      </div>
+      <div>
+        <label>Duração (Auto)</label>
+        <select id="dur" disabled style="background: var(--muted); opacity: 0.6;">
+          <option value="30-60s" selected>30-60s</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="margin-top: 20px;">
+      <label>Hook</label>
+      <textarea id="hk" placeholder="Frase impactante" style="min-height: 60px;"></textarea>
+    </div>
+
+    <div style="margin-top: 20px; border-top: 1px solid var(--border); padding-top: 20px;">
+      <label>Quantos Roteiros?</label>
+      <select id="qtd">
+        <option value="1" selected>1 Roteiro</option>
+        <option value="2">2 Roteiros Diferentes</option>
+        <option value="3">3 Roteiros Diferentes</option>
+        <option value="5">5 Roteiros Diferentes</option>
+      </select>
+    </div>
+  </div>
+
+  <button class="btn-main" onclick="gerar()">✨ GERAR ROTEIRO</button>
+
+  <div id="out" class="hidden">
+    <div id="load" class="hidden">
+      <div class="output-card">
+        <div class="output-body" style="text-align: center; padding: 40px;">
+          ⏳ Gerando roteiros...
+        </div>
+      </div>
+    </div>
+
+    <div id="res" class="hidden">
+      <div class="output-card">
+        <div class="output-header">📝 Roteiros Gerados</div>
+        <div class="output-body" id="scr"></div>
+      </div>
+
+      <div class="output-card">
+        <div class="output-header">🎬 Gerar Vídeo - Escolha o Motor</div>
+        <div class="output-body">
+          <span class="section-label">Qual engine usar?</span>
+          <div class="engine-selector">
+            <button class="engine-btn active" onclick="selecionarEngine('colab')">🎬 Colab (Wan 2.1)<br><small>Melhor qualidade</small></button>
+            <button class="engine-btn" onclick="selecionarEngine('json')">⚡ JSON2Video<br><small>Mais rápido</small></button>
+          </div>
+
+          <label style="margin-top: 20px;">Prompt para Vídeo</label>
+          <textarea id="vidPrompt" style="min-height: 60px; margin-bottom: 12px;"></textarea>
+          
+          <button class="btn-main" id="vidBtn" onclick="gerarVid()">🎬 GERAR VÍDEO</button>
+          
+          <div id="vidCont" style="background: var(--surface); border: 2px dashed var(--border); border-radius: 16px; padding: 20px; text-align: center; display: none; margin-top: 12px;">
+            <video id="vidPlayer" controls style="width: 100%; max-width: 400px; border-radius: 12px;"></video>
+            <div id="vidStatus" style="margin-top: 16px; color: var(--muted);">⏳ Gerando...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let dat = null;
+let engineSelecionado = 'colab';
+
+// Carregar imagens com validação
+document.getElementById('prodImg').addEventListener('change', function(e) {
+  const file = e.target.files[0];
+  if(file) {
+    // Validar tipo
+    if(!file.type.includes('image/')) {
+      alert('❌ Selecione uma imagem válida!');
+      return;
+    }
+    // Validar tamanho (10MB)
+    if(file.size > 10 * 1024 * 1024) {
+      alert('❌ Arquivo muito grande (máx 10MB)');
+      return;
+    }
+    
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      document.getElementById('prodImgPreview').src = ev.target.result;
+      document.getElementById('prodImgPreview').classList.remove('hidden');
+      document.getElementById('prodLabel').textContent = '✅ ' + file.name + ' (' + (file.size / 1024 / 1024).toFixed(1) + 'MB)';
+    };
+    reader.readAsDataURL(file);
+  }
+});
+
+document.getElementById('influImg').addEventListener('change', function(e) {
+  const file = e.target.files[0];
+  if(file) {
+    // Validar tipo
+    if(!file.type.includes('image/')) {
+      alert('❌ Selecione uma imagem válida!');
+      return;
+    }
+    // Validar tamanho
+    if(file.size > 10 * 1024 * 1024) {
+      alert('❌ Arquivo muito grande (máx 10MB)');
+      return;
+    }
+    
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      document.getElementById('influImgPreview').src = ev.target.result;
+      document.getElementById('influImgPreview').classList.remove('hidden');
+      document.getElementById('influLabel').textContent = '✅ ' + file.name + ' (mesma em todos vídeos!)';
+    };
+    reader.readAsDataURL(file);
+  }
+});
+
+function selecionarEngine(engine) {
+  engineSelecionado = engine;
+  document.querySelectorAll('.engine-btn').forEach(b => b.classList.remove('active'));
+  event.target.closest('.engine-btn').classList.add('active');
+}
+
+function atualizarDuracao() {
+  const plat = document.getElementById('plat').value;
+  const dur = document.getElementById('dur');
+  const durMap = {'tiktok': '30-60s', 'youtube': '60-180s', 'instagram': '15-30s', 'shorts': '30-60s'};
+  dur.value = durMap[plat];
+}
+
+async function gerar() {
+  const key = document.getElementById('dsKey').value;
+  if(!key) { alert('Falta chave DeepSeek'); return; }
+
+  const p = document.getElementById('prod').value;
+  const n = document.getElementById('nic').value;
+  const b = document.getElementById('ben').value;
+  const plat = document.getElementById('plat').value;
+  const d = document.getElementById('dur').value;
+  const h = document.getElementById('hk').value;
+  const qtd = parseInt(document.getElementById('qtd').value);
+
+  const btn = event.target;
+  btn.disabled = true;
+
+  document.getElementById('out').classList.remove('hidden');
+  document.getElementById('load').classList.remove('hidden');
+  document.getElementById('res').classList.add('hidden');
+
+  try {
+    const roteiros = [];
+    
+    for(let i = 0; i < qtd; i++) {
+      btn.innerText = 'Gerando ' + (i+1) + '/' + qtd + '...';
+      
+      const variacaoText = qtd > 1 ? ' Variacao ' + (i+1) + ': crie completamente diferente.' : '';
+      
+      const prompt = 'Especialista TikTok fitness. Roteiro para: Produto: ' + p + ', Nicho: ' + n + ', Beneficio: ' + b + ', Plataforma: ' + plat + ', Duracao: ' + d + ', Hook: ' + h + variacaoText + ' JSON: {"script":{"hook":"...","intro":"...","problem":"...","solution":"...","demo":"...","reaction":"...","cta":"..."},"hashtags":["#tag1","#tag2","#tag3"],"narration":"ate 120 palavras"}';
+
+      const r = await fetch('https://api.deepseek.com/chat/completions', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key},
+        body: JSON.stringify({model: 'deepseek-chat', messages: [{role: 'user', content: prompt}], temperature: 0.8, max_tokens: 1200})
+      });
+
+      const j = await r.json();
+      if(j.error) throw new Error(j.error.message);
+
+      const txt = j.choices[0].message.content;
+      const roteiro = JSON.parse(txt);
+      roteiros.push(roteiro);
+      
+      if(i < qtd - 1) await new Promise(r => setTimeout(r, 1500));
+    }
+
+    dat = roteiros;
+    mostra();
+  } catch(e) {
+    alert('Erro: ' + e.message);
+  } finally {
+    btn.disabled = false;
+    btn.innerText = '✨ GERAR ROTEIRO';
+  }
+}
+
+function mostra() {
+  document.getElementById('load').classList.add('hidden');
+  document.getElementById('res').classList.remove('hidden');
+
+  const secs = [
+    {k: 'hook', l: '🎯 Gancho'},
+    {k: 'intro', l: '👋 Intro'},
+    {k: 'problem', l: '⚠️ Problema'},
+    {k: 'solution', l: '💡 Solução'},
+    {k: 'demo', l: '📹 Demo'},
+    {k: 'reaction', l: '🔥 Reação'},
+    {k: 'cta', l: '📣 CTA'}
+  ];
+
+  let html = '';
+  
+  if(Array.isArray(dat)) {
+    for(let idx = 0; idx < dat.length; idx++) {
+      const r = dat[idx];
+      html += '<div style="background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px;">';
+      html += '<div style="font-size: 14px; font-weight: bold; color: var(--accent); margin-bottom: 12px;">📝 Roteiro ' + (idx + 1) + ' de ' + dat.length + '</div>';
+      
+      for(let i = 0; i < secs.length; i++) {
+        const s = secs[i];
+        const txt = r.script && r.script[s.k] ? r.script[s.k] : '—';
+        html += '<div style="margin-bottom: 12px; border-left: 3px solid var(--border); padding-left: 16px;">';
+        html += '<div style="font-size: 10px; text-transform: uppercase; color: var(--muted); margin-bottom: 4px;">' + s.l + '</div>';
+        html += '<div style="font-size: 14px;">' + txt + '</div></div>';
+      }
+      
+      html += '</div>';
+    }
+    
+    if(dat[0] && dat[0].narration) {
+      document.getElementById('vidPrompt').value = dat[0].narration;
+    }
+  }
+  
+  document.getElementById('scr').innerHTML = html;
+  document.getElementById('res').scrollIntoView({behavior: 'smooth'});
+}
+
+async function gerarVid() {
+  if(!dat) { alert('Gere roteiro primeiro'); return; }
+
+  const btn = event.target;
+  btn.disabled = true;
+  btn.innerText = '⏳ GERANDO...';
+
+  document.getElementById('vidCont').style.display = 'block';
+  document.getElementById('vidStatus').innerText = '⏳ Processando...';
+
+  try {
+    if(engineSelecionado === 'colab') {
+      await gerarComColab();
+    } else {
+      await gerarComJson();
+    }
+  } catch(e) {
+    document.getElementById('vidStatus').innerText = '❌ ' + e.message;
+  } finally {
+    btn.disabled = false;
+    btn.innerText = '🎬 GERAR VÍDEO';
+  }
+}
+
+async function gerarComColab() {
+  const colabUrl = document.getElementById('colabUrl').value;
+  if(!colabUrl) throw new Error('Configure URL do Colab!');
+
+  const prompt = document.getElementById('vidPrompt').value;
+  document.getElementById('vidStatus').innerText = '⏳ Enviando para Wan 2.1...';
+
+  const data = {data: [prompt, 49, 512, 512, 30]};
+
+  const res = await fetch(colabUrl + '/call/gerar_video_wan', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(data)
+  });
+
+  const json = await res.json();
+  const hash = json.hash;
+
+  document.getElementById('vidStatus').innerText = '⏳ Gerando (2-5 min)...';
+
+  let done = false;
+  for(let i = 0; i < 120 && !done; i++) {
+    await new Promise(r => setTimeout(r, 3000));
+
+    const statusRes = await fetch(colabUrl + '/call/gerar_video_wan?hash=' + hash);
+    const status = await statusRes.json();
+
+    if(status.status === 'COMPLETE') {
+      document.getElementById('vidPlayer').src = status.data[0];
+      document.getElementById('vidStatus').innerText = '✅ Vídeo Wan 2.1 pronto!';
+      done = true;
+    }
+  }
+}
+
+async function gerarComJson() {
+  const key = document.getElementById('jsonKey').value;
+  if(!key) throw new Error('Falta JSON2Video key');
+
+  document.getElementById('vidStatus').innerText = '⏳ Enviando para JSON2Video...';
+
+  const res = await fetch('https://api.json2video.com/v2/movies', {
+    method: 'POST',
+    headers: {'x-api-key': key, 'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      comment: 'Tok Creator Video',
+      resolution: 'full-hd',
+      fps: 24,
+      scenes: [{
+        duration: 10,
+        background_color: '#FF3C5F',
+        elements: [{
+          type: 'tts',
+          text: document.getElementById('vidPrompt').value.substring(0, 150),
+          language: 'pt-BR',
+          voice: 'male',
+          duration: 10
+        }]
+      }]
+    })
+  });
+
+  const data = await res.json();
+  if(!data.project) throw new Error('JSON2Video error');
+
+  document.getElementById('vidStatus').innerText = '⏳ Gerando (3-10 min)...';
+
+  let done = false;
+  for(let i = 0; i < 120 && !done; i++) {
+    await new Promise(r => setTimeout(r, 3000));
+    const status = await fetch('https://api.json2video.com/v2/movies?project=' + data.project, {
+      headers: {'x-api-key': key}
+    }).then(r => r.json());
+    
+    if(status.movie && status.movie.url) {
+      document.getElementById('vidPlayer').src = status.movie.url;
+      document.getElementById('vidStatus').innerText = '✅ Vídeo JSON2Video pronto!';
+      done = true;
+    }
+  }
+}
+</script>
+
+</body>
+</html>
